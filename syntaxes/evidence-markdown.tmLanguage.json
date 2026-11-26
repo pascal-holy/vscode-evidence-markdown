@@ -1,0 +1,182 @@
+{
+	"name": "Evidence Markdown",
+	"scopeName": "text.html.evidence.markdown",
+	"injectionSelector": "L:text.html.markdown",
+	"patterns": [
+		{ "include": "#evidence-sql-fence" },
+		{ "include": "#evidence-tag" },
+		{ "include": "#evidence-expression" }
+	],
+	"repository": {
+		"evidence-sql-fence": {
+			"name": "markup.fenced_code.block.evidence.sql",
+			"begin": "(^|\\G)([ \\t]*)(`{3,}|~{3,})[ \\t]*(?i:(sql))\\b[ \\t]*([^`\\n]*?)[ \\t]*$",
+			"beginCaptures": {
+				"3": { "name": "punctuation.definition.markdown" },
+				"4": { "name": "fenced_code.block.language.markdown" },
+				"5": { "name": "entity.name.function.evidence.query" }
+			},
+			"end": "(^|\\G)([ \\t]*)(\\3)[ \\t]*$",
+			"endCaptures": {
+				"3": { "name": "punctuation.definition.markdown" }
+			},
+			"contentName": "meta.embedded.block.sql",
+			"patterns": [
+				{ "include": "#evidence-expression" },
+				{ "include": "source.sql" }
+			]
+		},
+
+		"evidence-tag": {
+			"patterns": [
+				{ "include": "#evidence-tag-known" },
+				{ "include": "#evidence-tag-unknown" },
+				{ "include": "#evidence-tag-unnamed" }
+			]
+		},
+
+		"evidence-tag-known": {
+			"name": "meta.tag.evidence",
+			"begin": "(\\{%)[ \\t\\r\\n]*(/)?[ \\t\\r\\n]*(?i:(benchmark_comparison|horizontal_bar_chart|comparison_selector|date_grain_selector|target_comparison|calendar_heatmap|accordion_title|dropdown_option|hidden_in_print|period_selector|reference_point|waterfall_chart|accordion_item|dimension_grid|range_calendar|reference_area|reference_line|custom_echart|heatmap_layer|only_in_print|progress_bars|scatter_chart|bubble_chart|button_group|funnel_chart|sankey_chart|table_filter|candlestick|chord_chart|combo_chart|link_button|point_layer|polar_chart|print_group|radar_chart|area_chart|area_layer|commentary|custom_map|filter_bar|input_tabs|line_break|line_chart|page_break|text_input|accordion|bar_chart|big_value|dimension|heat_grid|histogram|pie_chart|sparkline|download|dropdown|callout|content|details|else_if|heatmap|measure|partial|scatter|treemap|bubble|iframe|option|repeat|series|slider|toggle|audio|clock|delta|image|modal|pivot|stack|table|value|area|elif|else|file|html|icon|info|line|logo|note|slot|tabs|bar|map|row|tab|if))\\b",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.tag.begin.evidence" },
+				"2": { "name": "punctuation.definition.tag.close.evidence" },
+				"3": { "name": "support.function.evidence" }
+			},
+			"end": "(/)?[ \\t]*(%\\})",
+			"endCaptures": {
+				"1": { "name": "punctuation.definition.tag.selfclosing.evidence" },
+				"2": { "name": "punctuation.definition.tag.end.evidence" }
+			},
+			"patterns": [
+				{ "include": "#evidence-attributes" }
+			]
+		},
+
+		"evidence-tag-unknown": {
+			"name": "meta.tag.evidence",
+			"begin": "(\\{%)[ \\t\\r\\n]*(/)?[ \\t\\r\\n]*(@)?([a-zA-Z_][a-zA-Z0-9_.-]*)",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.tag.begin.evidence" },
+				"2": { "name": "punctuation.definition.tag.close.evidence" },
+				"3": { "name": "punctuation.definition.tag.slot.evidence" },
+				"4": { "name": "support.function.evidence.unknown" }
+			},
+			"end": "(/)?[ \\t]*(%\\})",
+			"endCaptures": {
+				"1": { "name": "punctuation.definition.tag.selfclosing.evidence" },
+				"2": { "name": "punctuation.definition.tag.end.evidence" }
+			},
+			"patterns": [
+				{ "include": "#evidence-attributes" }
+			]
+		},
+
+		"evidence-tag-unnamed": {
+			"name": "meta.tag.evidence",
+			"begin": "(\\{%)",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.tag.begin.evidence" }
+			},
+			"end": "(%\\})",
+			"endCaptures": {
+				"1": { "name": "punctuation.definition.tag.end.evidence" }
+			}
+		},
+
+		"evidence-attributes": {
+			"patterns": [
+				{ "include": "#evidence-string" },
+				{ "include": "#evidence-object" },
+				{ "include": "#evidence-array" },
+				{ "include": "#evidence-attribute-name" },
+				{ "include": "#evidence-boolean" },
+				{ "include": "#evidence-number" },
+				{ "include": "#evidence-operator" },
+				{ "include": "#evidence-condition" }
+			]
+		},
+
+		"evidence-condition": {
+			"comment": "Bedingung in Bedingungskomponenten (if, else_if) - kein Attributwert.",
+			"match": "[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*",
+			"name": "variable.other.expression.evidence"
+		},
+
+		"evidence-attribute-name": {
+			"match": "([a-zA-Z_][a-zA-Z0-9_.-]*)([ \\t]*)(=)",
+			"captures": {
+				"1": { "name": "entity.other.attribute-name.evidence" },
+				"3": { "name": "punctuation.separator.key-value.evidence" }
+			}
+		},
+
+		"evidence-string": {
+			"match": "\"[^\"]*\"",
+			"name": "string.quoted.double.evidence"
+		},
+
+		"evidence-number": {
+			"match": "\\b[0-9]+(\\.[0-9]+)?\\b",
+			"name": "constant.numeric.evidence"
+		},
+
+		"evidence-boolean": {
+			"match": "\\b(true|false|null)\\b",
+			"name": "constant.language.evidence"
+		},
+
+		"evidence-operator": {
+			"match": "(==|!=|<=|>=|[=<>])",
+			"name": "keyword.operator.comparison.evidence"
+		},
+
+		"evidence-object": {
+			"contentName": "meta.object.evidence",
+			"begin": "\\{",
+			"beginCaptures": {
+				"0": { "name": "punctuation.section.block.begin.evidence" }
+			},
+			"end": "\\}",
+			"endCaptures": {
+				"0": { "name": "punctuation.section.block.end.evidence" }
+			},
+			"patterns": [
+				{ "include": "#evidence-attributes" }
+			]
+		},
+
+		"evidence-array": {
+			"contentName": "meta.array.evidence",
+			"begin": "\\[",
+			"beginCaptures": {
+				"0": { "name": "punctuation.section.block.begin.evidence" }
+			},
+			"end": "\\]",
+			"endCaptures": {
+				"0": { "name": "punctuation.section.block.end.evidence" }
+			},
+			"patterns": [
+				{ "include": "#evidence-attributes" }
+			]
+		},
+
+		"evidence-expression": {
+			"name": "meta.embedded.expression.evidence",
+			"begin": "(\\{\\{)",
+			"beginCaptures": {
+				"1": { "name": "punctuation.definition.expression.begin.evidence" }
+			},
+			"end": "(\\}\\})",
+			"endCaptures": {
+				"1": { "name": "punctuation.definition.expression.end.evidence" }
+			},
+			"patterns": [
+				{ "match": "\"[^\"]*\"", "name": "string.quoted.double.evidence" },
+				{ "match": "'[^']*'", "name": "string.quoted.single.evidence" },
+				{ "match": "\\b[0-9]+(\\.[0-9]+)?\\b", "name": "constant.numeric.evidence" },
+				{ "match": "[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*", "name": "variable.other.expression.evidence" }
+			]
+		}
+	}
+}

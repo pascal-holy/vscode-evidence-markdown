@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Grammatik pruefen
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('syntaxes/evidence-markdown.tmLanguage.json','utf8')); console.log('Grammatik ist valide JSON')"
+
+      - name: Erweiterung paketieren
+        run: npx --yes @vscode/vsce@latest package --allow-missing-repository --out /tmp/evidence-markdown.vsix

@@ -1,0 +1,44 @@
+{
+	"name": "evidence-markdown-highlighter",
+	"displayName": "Evidence Markdown Highlighter",
+	"description": "Syntax-Highlighting fuer Evidence-Seiten (Markdoc): SQL in ```sql-Bloecken, {% Komponenten %} und {{ Ausdruecke }}.",
+	"version": "1.0.0",
+	"publisher": "pascal-holy",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/pascal-holy/vscode-evidence-markdown.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pascal-holy/vscode-evidence-markdown/issues"
+	},
+	"homepage": "https://github.com/pascal-holy/vscode-evidence-markdown#readme",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Text"
+	],
+	"keywords": [
+		"evidence",
+		"markdoc",
+		"markdown",
+		"sql",
+		"syntax highlighting"
+	],
+	"contributes": {
+		"grammars": [
+			{
+				"scopeName": "text.html.evidence.markdown",
+				"path": "./syntaxes/evidence-markdown.tmLanguage.json",
+				"injectTo": [
+					"text.html.markdown"
+				],
+				"embeddedLanguages": {
+					"meta.embedded.block.sql": "sql"
+				}
+			}
+		]
+	}
+}
