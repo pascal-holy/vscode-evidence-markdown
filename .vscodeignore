@@ -1,3 +1,5 @@
+.github/**
 .vscode/**
+.gitignore
 .vscode-cli-profile/**
 **/*.vsix
