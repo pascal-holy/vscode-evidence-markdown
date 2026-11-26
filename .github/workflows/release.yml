@@ -21,7 +21,7 @@ jobs:
       - name: Version aus dem Tag uebernehmen
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          npm version --no-git-tag-version "$VERSION"
+          npm version --no-git-tag-version --allow-same-version "$VERSION"
           echo "Version: $VERSION"
 
       - name: VSIX bauen
